@@ -1,0 +1,103 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                  String               @id @default(uuid())
+  name                String?
+  email               String               @unique
+  passwordHash        String
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  githubInstallations GitHubInstallation[]
+  repositories        Repository[]
+  reviews             Review[]
+}
+
+model GitHubInstallation {
+  id             String @id @default(uuid())
+  installationId BigInt @unique
+  accountId      BigInt
+  accountLogin   String
+  accountType    String
+  userId         String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  repositories Repository[]
+
+  @@index([userId])
+}
+
+model Repository {
+  id           String @id @default(uuid())
+  githubRepoId BigInt @unique
+
+  name          String
+  fullName      String
+  owner         String
+  isPrivate     Boolean @default(false)
+  htmlUrl       String
+  defaultBranch String?
+
+  installationId BigInt
+  userId         String
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  installation GitHubInstallation @relation(fields: [installationId], references: [installationId], onDelete: Cascade)
+
+  reviews       Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([installationId])
+}
+
+enum ReviewStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Review {
+  id           String       @id @default(uuid()) @db.Uuid
+  bullmqJobId  String?      @unique
+
+  userId       String
+  repositoryId String
+
+  pullNumber   Int
+  status       ReviewStatus @default(QUEUED)
+
+  result       Json?
+  failedReason String?
+
+  startedAt    DateTime?
+  completedAt  DateTime?
+
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  repository   Repository   @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([repositoryId])
+  @@index([status])
+  @@index([createdAt])
+}
