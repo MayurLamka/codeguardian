@@ -3,6 +3,8 @@ import api from "./api";
 import type { Repository } from "../types/repository.types";
 import type { PullRequest } from "../types/pull-request.types";
 
+// -------------------- Response Types --------------------
+
 interface GetRepositoriesResponse {
   success: boolean;
   count: number;
@@ -23,7 +25,7 @@ interface GetPullRequestsResponse {
 export interface PullRequestFile {
   sha: string;
   filename: string;
-  status: "added" | "modified" | "removed" | "renamed" | string;
+  status: string;
   additions: number;
   deletions: number;
   changes: number;
@@ -39,12 +41,7 @@ interface GetPullRequestFilesResponse {
   files: PullRequestFile[];
 }
 
-interface CreateReviewJobResponse {
-  success: boolean;
-  message: string;
-  jobId: string | number;
-  status: string;
-}
+// -------------------- Review Types --------------------
 
 export type ReviewJobStatus =
   | "queued"
@@ -52,78 +49,74 @@ export type ReviewJobStatus =
   | "completed"
   | "failed";
 
+interface CreateReviewJobResponse {
+  success: boolean;
+  message: string;
+  reviewId: string;
+  jobId: string | number;
+  status: ReviewJobStatus;
+}
+
 export interface ReviewJobStatusResponse {
   success: boolean;
+  reviewId: string;
   jobId: string;
   status: ReviewJobStatus;
   progress: unknown;
   result: unknown;
   failedReason: string | null;
   timestamps: {
-    processedAt: number | null;
-    finishedAt: number | null;
+    processedAt: string | number | null;
+    finishedAt: string | number | null;
   };
 }
 
-// Get all repositories
-export const getRepositories = async (): Promise<Repository[]> => {
+// -------------------- Repository APIs --------------------
+
+export const getRepositories = async () => {
   const response = await api.get<GetRepositoriesResponse>("/repositories");
-  return response.data.repositories;
-};
-
-// Get one repository
-export const getRepositoryById = async (
-  repositoryId: string
-): Promise<Repository> => {
-  const response = await api.get<GetRepositoryResponse>(
-    `/repositories/${repositoryId}`
-  );
-
-  return response.data.repository;
-};
-
-// Get repository Pull Requests
-export const getRepositoryPullRequests = async (
-  repositoryId: string
-): Promise<PullRequest[]> => {
-  const response = await api.get<GetPullRequestsResponse>(
-    `/repositories/${repositoryId}/pulls`
-  );
-
-  return response.data.pullRequests;
-};
-
-// Get changed files for a Pull Request
-export const getPullRequestFiles = async (
-  repositoryId: string,
-  pullNumber: number
-): Promise<PullRequestFile[]> => {
-  const response = await api.get<GetPullRequestFilesResponse>(
-    `/repositories/${repositoryId}/pulls/${pullNumber}/files`
-  );
-
-  return response.data.files;
-};
-
-// Create a background review job
-export const createPullRequestReview = async (
-  repositoryId: string,
-  pullNumber: number
-): Promise<CreateReviewJobResponse> => {
-  const response = await api.post<CreateReviewJobResponse>(
-    `/repositories/${repositoryId}/pulls/${pullNumber}/review`
-  );
-
   return response.data;
 };
 
-// Get review job status
-export const getReviewJobStatus = async (
-  jobId: string
-): Promise<ReviewJobStatusResponse> => {
+export const getRepositoryById = async (repositoryId: string) => {
+  const response = await api.get<GetRepositoryResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}`
+  );
+  return response.data;
+};
+
+export const getRepositoryPullRequests = async (repositoryId: string) => {
+  const response = await api.get<GetPullRequestsResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}/pulls`
+  );
+  return response.data;
+};
+
+export const getPullRequestFiles = async (
+  repositoryId: string,
+  pullNumber: number
+) => {
+  const response = await api.get<GetPullRequestFilesResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}/pulls/${pullNumber}/files`
+  );
+  return response.data;
+};
+
+// -------------------- Review APIs --------------------
+
+export const createPullRequestReview = async (
+  repositoryId: string,
+  pullNumber: number
+) => {
+  const response = await api.post<CreateReviewJobResponse>(
+    `/repositories/${encodeURIComponent(repositoryId)}/pulls/${pullNumber}/review`
+  );
+  return response.data;
+};
+
+export const getReviewJobStatus = async (jobId: string) => {
   const response = await api.get<ReviewJobStatusResponse>(
     `/repositories/reviews/${encodeURIComponent(jobId)}/status`
   );
-
   return response.data;
 };

@@ -14,6 +14,7 @@ import authRoutes from "./modules/auth/auth.routes.js";
 import githubRoutes from "./modules/github/github.routes.js";
 import { githubApp } from "./config/github.js";
 import repositoryRoutes from "./modules/repositories/repository.routes.js";
+import reviewRoutes from "./modules/reviews/review.routes.js";
 
 app.post(
   "/api/github/webhook",
@@ -26,6 +27,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/github", githubRoutes);
 app.use("/api/repositories", repositoryRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 
 app.get("/api/health", (req, res) => {

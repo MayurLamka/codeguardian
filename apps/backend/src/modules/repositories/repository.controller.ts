@@ -1,5 +1,6 @@
 
 import type { Request, Response } from "express";
+import { prisma } from "../../config/prisma.js";
 
 import {
   enqueueReviewJob,
@@ -351,6 +352,7 @@ export const fetchPullRequestFiles = async (
 };
 
 // 6. Create a background review job for a Pull Request
+
 export const createPullRequestReview = async (
   req: Request,
   res: Response
@@ -395,7 +397,7 @@ export const createPullRequestReview = async (
       });
     }
 
-    // 4. Verify repository belongs to authenticated user
+    // 4. Verify repository ownership
     const repository = await getUserRepositoryById(
       userId,
       repositoryId
@@ -408,19 +410,64 @@ export const createPullRequestReview = async (
       });
     }
 
-    // 5. Add review job to BullMQ
-    const job = await enqueueReviewJob({
-      userId,
-      repositoryId,
-      pullNumber: parsedPullNumber,
+    // 5. Create persistent Review record
+    const review = await prisma.review.create({
+      data: {
+        userId,
+        repositoryId,
+        pullNumber: parsedPullNumber,
+        status: "QUEUED",
+      },
     });
 
-    // 6. Return job information
+    // 6. Add review job to BullMQ
+    let job;
+
+    try {
+      job = await enqueueReviewJob({
+        reviewId: review.id,
+        userId,
+        repositoryId,
+        pullNumber: parsedPullNumber,
+      });
+    } catch (queueError) {
+      // Queue insertion failed.
+      // Update PostgreSQL so the record isn't stuck in QUEUED.
+
+      await prisma.review.update({
+        where: {
+          id: review.id,
+        },
+        data: {
+          status: "FAILED",
+          failedReason:
+            queueError instanceof Error
+              ? queueError.message
+              : "Failed to enqueue review job",
+          completedAt: new Date(),
+        },
+      });
+
+      throw queueError;
+    }
+
+    // 7. Save BullMQ job ID in PostgreSQL
+    await prisma.review.update({
+      where: {
+        id: review.id,
+      },
+      data: {
+        bullmqJobId: String(job.id),
+      },
+    });
+
+    // 8. Return review information
     return res.status(202).json({
       success: true,
       message: "Pull Request review queued successfully",
+      reviewId: review.id,
       jobId: job.id,
-      status: "queued",
+      status: "QUEUED",
     });
 
   } catch (error) {
@@ -433,7 +480,9 @@ export const createPullRequestReview = async (
   }
 };
 
+
 // Get the status of a Pull Request review job
+
 export const getPullRequestReviewStatus = async (
   req: Request,
   res: Response
@@ -449,7 +498,6 @@ export const getPullRequestReviewStatus = async (
       });
     }
 
-
     if (typeof jobId !== "string" || !jobId.trim()) {
       return res.status(400).json({
         success: false,
@@ -457,58 +505,35 @@ export const getPullRequestReviewStatus = async (
       });
     }
 
-    // Find the job in BullMQ
-    const job = await reviewQueue.getJob(jobId);
+    // Read persistent review data from PostgreSQL
+    const review = await prisma.review.findFirst({
+      where: {
+        bullmqJobId: jobId,
+        userId,
+      },
+    });
 
-    if (!job) {
+    if (!review) {
       return res.status(404).json({
         success: false,
         message: "Review job not found",
       });
-    }
-
-    // Ensure users can only access their own jobs
-    if (job.data.userId !== userId) {
-      return res.status(404).json({
-        success: false,
-        message: "Review job not found",
-      });
-    }
-
-    const state = await job.getState();
-
-    // Convert BullMQ states into frontend-friendly states
-    let status: "queued" | "processing" | "completed" | "failed";
-
-    switch (state) {
-      case "active":
-        status = "processing";
-        break;
-
-      case "completed":
-        status = "completed";
-        break;
-
-      case "failed":
-        status = "failed";
-        break;
-
-      default:
-        status = "queued";
     }
 
     return res.status(200).json({
       success: true,
-      jobId: job.id,
-      status,
-      progress: job.progress,
-      result: status === "completed" ? job.returnvalue : null,
-      failedReason: status === "failed" ? job.failedReason : null,
+      reviewId: review.id,
+      jobId: review.bullmqJobId,
+      status: review.status.toLowerCase(),
+      progress: null,
+      result: review.result,
+      failedReason: review.failedReason,
       timestamps: {
-        processedAt: job.processedOn ?? null,
-        finishedAt: job.finishedOn ?? null,
+        processedAt: review.startedAt,
+        finishedAt: review.completedAt,
       },
     });
+
   } catch (error) {
     console.error("Get review status error:", error);
 

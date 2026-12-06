@@ -24,7 +24,7 @@ export function RepositoriesPage() {
             setLoading(true);
             setError(null);
             const data = await getRepositories();
-            setRepositories(data);
+setRepositories(data.repositories);
         } catch (err) {
             setError(
                 err instanceof Error

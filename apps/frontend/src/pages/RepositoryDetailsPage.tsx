@@ -19,6 +19,7 @@ import type { Repository } from "../types/repository.types";
 import type { PullRequest } from "../types/pull-request.types";
 
 interface ReviewJob {
+  reviewId: string;
   jobId: string;
   pullNumber: number;
   status: ReviewJobStatus;
@@ -165,7 +166,7 @@ export function RepositoryDetailsPage() {
         const data = await getRepositoryById(repositoryId);
 
         if (!cancelled) {
-          setRepository(data);
+          setRepository(data.repository);
         }
       } catch (err) {
         if (!cancelled) {
@@ -185,7 +186,7 @@ export function RepositoryDetailsPage() {
         const data = await getRepositoryPullRequests(repositoryId);
 
         if (!cancelled) {
-          setPullRequests(data);
+          setPullRequests(data.pullRequests);
         }
       } catch (err) {
         if (!cancelled) {
@@ -233,8 +234,8 @@ export function RepositoryDetailsPage() {
         );
 
         if (!cancelled) {
-          setFiles(data);
-          setSelectedFile(data[0]?.filename ?? null);
+          setFiles(data.files);
+          setSelectedFile(data.files[0]?.filename ?? null);
         }
       } catch (err) {
         if (!cancelled) {
@@ -271,6 +272,7 @@ export function RepositoryDetailsPage() {
       );
 
       setReviewJob({
+        reviewId: response.reviewId,
         jobId: String(response.jobId),
         pullNumber,
         status: "queued",
@@ -666,9 +668,18 @@ export function RepositoryDetailsPage() {
           )}
 
           {reviewJob?.status === "completed" && (
-            <p className="mt-4 text-sm text-[#3fb950]">
-              Review job completed successfully!
-            </p>
+            <div className="mt-4 space-y-3">
+              <p className="text-sm text-[#3fb950]">
+                Review job completed successfully!
+              </p>
+
+              <Link
+                to={`/reviews/${reviewJob.reviewId}`}
+                className="inline-flex rounded-md bg-[#238636] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2ea043]"
+              >
+                View Review Results
+              </Link>
+            </div>
           )}
 
           {reviewJob?.status === "failed" && (

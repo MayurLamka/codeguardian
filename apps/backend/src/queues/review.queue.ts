@@ -1,9 +1,11 @@
+
 import { Queue } from "bullmq";
 import { createRedisConnection } from "../config/redis.js";
 
 export const REVIEW_QUEUE_NAME = "code-review";
 
 export interface ReviewJobData {
+  reviewId: string;
   userId: string;
   repositoryId: string;
   pullNumber: number;

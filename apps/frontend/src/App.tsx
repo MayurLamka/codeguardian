@@ -1,3 +1,4 @@
+
 import { Navigate, Routes, Route } from "react-router-dom";
 
 import LoginPage from "./pages/auth/LoginPage";
@@ -9,6 +10,8 @@ import { DashboardLayout } from "./layout/DashboardLayout";
 import { DashboardPage } from "./pages/DashboardPage";
 import { RepositoriesPage } from "./pages/RepositoriesPage";
 import { RepositoryDetailsPage } from "./pages/RepositoryDetailsPage";
+import { ReviewHistoryPage } from "./pages/ReviewHistoryPage";
+import { ReviewDetailsPage } from "./pages/ReviewDetailsPage";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore(
@@ -23,16 +26,11 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 function App() {
   return (
     <Routes>
-      {/* Public routes */}
-      <Route
-        path="/"
-        element={<Navigate to="/login" replace />}
-      />
+      <Route path="/" element={<Navigate to="/login" replace />} />
 
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Protected routes */}
       <Route
         element={
           <ProtectedRoute>
@@ -47,13 +45,22 @@ function App() {
           path="/repositories/:repositoryId"
           element={<RepositoryDetailsPage />}
         />
+
+        <Route path="/reviews" element={<ReviewHistoryPage />} />
+        <Route path="/reviews/:reviewId" element={<ReviewDetailsPage />} />
+
+        {/* Keep existing sidebar destinations working */}
+        <Route
+          path="/pull-requests"
+          element={<Navigate to="/repositories" replace />}
+        />
+        <Route
+          path="/profile"
+          element={<Navigate to="/dashboard" replace />}
+        />
       </Route>
 
-      {/* Unknown routes */}
-      <Route
-        path="*"
-        element={<Navigate to="/login" replace />}
-      />
+      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
 }
