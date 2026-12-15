@@ -268,6 +268,7 @@ export type ReviewWhereInput = {
   completedAt?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string
+  aiReviews?: Prisma.AIReviewListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   repository?: Prisma.XOR<Prisma.RepositoryScalarRelationFilter, Prisma.RepositoryWhereInput>
 }
@@ -285,6 +286,7 @@ export type ReviewOrderByWithRelationInput = {
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  aiReviews?: Prisma.AIReviewOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   repository?: Prisma.RepositoryOrderByWithRelationInput
 }
@@ -305,6 +307,7 @@ export type ReviewWhereUniqueInput = Prisma.AtLeast<{
   completedAt?: Prisma.DateTimeNullableFilter<"Review"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string
+  aiReviews?: Prisma.AIReviewListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   repository?: Prisma.XOR<Prisma.RepositoryScalarRelationFilter, Prisma.RepositoryWhereInput>
 }, "id" | "bullmqJobId">
@@ -358,6 +361,7 @@ export type ReviewCreateInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  aiReviews?: Prisma.AIReviewCreateNestedManyWithoutReviewInput
   user: Prisma.UserCreateNestedOneWithoutReviewsInput
   repository: Prisma.RepositoryCreateNestedOneWithoutReviewsInput
 }
@@ -375,6 +379,7 @@ export type ReviewUncheckedCreateInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  aiReviews?: Prisma.AIReviewUncheckedCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewUpdateInput = {
@@ -388,6 +393,7 @@ export type ReviewUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiReviews?: Prisma.AIReviewUpdateManyWithoutReviewNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput
   repository?: Prisma.RepositoryUpdateOneRequiredWithoutReviewsNestedInput
 }
@@ -405,6 +411,7 @@ export type ReviewUncheckedUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiReviews?: Prisma.AIReviewUncheckedUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewCreateManyInput = {
@@ -511,6 +518,11 @@ export type ReviewSumOrderByAggregateInput = {
   pullNumber?: Prisma.SortOrder
 }
 
+export type ReviewScalarRelationFilter = {
+  is?: Prisma.ReviewWhereInput
+  isNot?: Prisma.ReviewWhereInput
+}
+
 export type ReviewCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.ReviewCreateWithoutUserInput, Prisma.ReviewUncheckedCreateWithoutUserInput> | Prisma.ReviewCreateWithoutUserInput[] | Prisma.ReviewUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutUserInput | Prisma.ReviewCreateOrConnectWithoutUserInput[]
@@ -611,6 +623,20 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type ReviewCreateNestedOneWithoutAiReviewsInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutAiReviewsInput, Prisma.ReviewUncheckedCreateWithoutAiReviewsInput>
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutAiReviewsInput
+  connect?: Prisma.ReviewWhereUniqueInput
+}
+
+export type ReviewUpdateOneRequiredWithoutAiReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutAiReviewsInput, Prisma.ReviewUncheckedCreateWithoutAiReviewsInput>
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutAiReviewsInput
+  upsert?: Prisma.ReviewUpsertWithoutAiReviewsInput
+  connect?: Prisma.ReviewWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReviewUpdateToOneWithWhereWithoutAiReviewsInput, Prisma.ReviewUpdateWithoutAiReviewsInput>, Prisma.ReviewUncheckedUpdateWithoutAiReviewsInput>
+}
+
 export type ReviewCreateWithoutUserInput = {
   id?: string
   bullmqJobId?: string | null
@@ -622,6 +648,7 @@ export type ReviewCreateWithoutUserInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  aiReviews?: Prisma.AIReviewCreateNestedManyWithoutReviewInput
   repository: Prisma.RepositoryCreateNestedOneWithoutReviewsInput
 }
 
@@ -637,6 +664,7 @@ export type ReviewUncheckedCreateWithoutUserInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  aiReviews?: Prisma.AIReviewUncheckedCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewCreateOrConnectWithoutUserInput = {
@@ -694,6 +722,7 @@ export type ReviewCreateWithoutRepositoryInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  aiReviews?: Prisma.AIReviewCreateNestedManyWithoutReviewInput
   user: Prisma.UserCreateNestedOneWithoutReviewsInput
 }
 
@@ -709,6 +738,7 @@ export type ReviewUncheckedCreateWithoutRepositoryInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  aiReviews?: Prisma.AIReviewUncheckedCreateNestedManyWithoutReviewInput
 }
 
 export type ReviewCreateOrConnectWithoutRepositoryInput = {
@@ -737,6 +767,82 @@ export type ReviewUpdateManyWithWhereWithoutRepositoryInput = {
   data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutRepositoryInput>
 }
 
+export type ReviewCreateWithoutAiReviewsInput = {
+  id?: string
+  bullmqJobId?: string | null
+  pullNumber: number
+  status?: $Enums.ReviewStatus
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedReason?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutReviewsInput
+  repository: Prisma.RepositoryCreateNestedOneWithoutReviewsInput
+}
+
+export type ReviewUncheckedCreateWithoutAiReviewsInput = {
+  id?: string
+  bullmqJobId?: string | null
+  userId: string
+  repositoryId: string
+  pullNumber: number
+  status?: $Enums.ReviewStatus
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedReason?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ReviewCreateOrConnectWithoutAiReviewsInput = {
+  where: Prisma.ReviewWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReviewCreateWithoutAiReviewsInput, Prisma.ReviewUncheckedCreateWithoutAiReviewsInput>
+}
+
+export type ReviewUpsertWithoutAiReviewsInput = {
+  update: Prisma.XOR<Prisma.ReviewUpdateWithoutAiReviewsInput, Prisma.ReviewUncheckedUpdateWithoutAiReviewsInput>
+  create: Prisma.XOR<Prisma.ReviewCreateWithoutAiReviewsInput, Prisma.ReviewUncheckedCreateWithoutAiReviewsInput>
+  where?: Prisma.ReviewWhereInput
+}
+
+export type ReviewUpdateToOneWithWhereWithoutAiReviewsInput = {
+  where?: Prisma.ReviewWhereInput
+  data: Prisma.XOR<Prisma.ReviewUpdateWithoutAiReviewsInput, Prisma.ReviewUncheckedUpdateWithoutAiReviewsInput>
+}
+
+export type ReviewUpdateWithoutAiReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bullmqJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pullNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput
+  repository?: Prisma.RepositoryUpdateOneRequiredWithoutReviewsNestedInput
+}
+
+export type ReviewUncheckedUpdateWithoutAiReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bullmqJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  repositoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  pullNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  failedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ReviewCreateManyUserInput = {
   id?: string
   bullmqJobId?: string | null
@@ -762,6 +868,7 @@ export type ReviewUpdateWithoutUserInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiReviews?: Prisma.AIReviewUpdateManyWithoutReviewNestedInput
   repository?: Prisma.RepositoryUpdateOneRequiredWithoutReviewsNestedInput
 }
 
@@ -777,6 +884,7 @@ export type ReviewUncheckedUpdateWithoutUserInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiReviews?: Prisma.AIReviewUncheckedUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewUncheckedUpdateManyWithoutUserInput = {
@@ -818,6 +926,7 @@ export type ReviewUpdateWithoutRepositoryInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiReviews?: Prisma.AIReviewUpdateManyWithoutReviewNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutReviewsNestedInput
 }
 
@@ -833,6 +942,7 @@ export type ReviewUncheckedUpdateWithoutRepositoryInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  aiReviews?: Prisma.AIReviewUncheckedUpdateManyWithoutReviewNestedInput
 }
 
 export type ReviewUncheckedUpdateManyWithoutRepositoryInput = {
@@ -850,6 +960,35 @@ export type ReviewUncheckedUpdateManyWithoutRepositoryInput = {
 }
 
 
+/**
+ * Count Type ReviewCountOutputType
+ */
+
+export type ReviewCountOutputType = {
+  aiReviews: number
+}
+
+export type ReviewCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  aiReviews?: boolean | ReviewCountOutputTypeCountAiReviewsArgs
+}
+
+/**
+ * ReviewCountOutputType without action
+ */
+export type ReviewCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReviewCountOutputType
+   */
+  select?: Prisma.ReviewCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ReviewCountOutputType without action
+ */
+export type ReviewCountOutputTypeCountAiReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIReviewWhereInput
+}
+
 
 export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -864,8 +1003,10 @@ export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  aiReviews?: boolean | Prisma.Review$aiReviewsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   repository?: boolean | Prisma.RepositoryDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.ReviewCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -919,8 +1060,10 @@ export type ReviewSelectScalar = {
 
 export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bullmqJobId" | "userId" | "repositoryId" | "pullNumber" | "status" | "result" | "failedReason" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["review"]>
 export type ReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  aiReviews?: boolean | Prisma.Review$aiReviewsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   repository?: boolean | Prisma.RepositoryDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.ReviewCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ReviewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -934,6 +1077,7 @@ export type ReviewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Review"
   objects: {
+    aiReviews: Prisma.$AIReviewPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     repository: Prisma.$RepositoryPayload<ExtArgs>
   }
@@ -1344,6 +1488,7 @@ readonly fields: ReviewFieldRefs;
  */
 export interface Prisma__ReviewClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  aiReviews<T extends Prisma.Review$aiReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Review$aiReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   repository<T extends Prisma.RepositoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RepositoryDefaultArgs<ExtArgs>>): Prisma.Prisma__RepositoryClient<runtime.Types.Result.GetResult<Prisma.$RepositoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1785,6 +1930,30 @@ export type ReviewDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Reviews to delete.
    */
   limit?: number
+}
+
+/**
+ * Review.aiReviews
+ */
+export type Review$aiReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIReview
+   */
+  select?: Prisma.AIReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIReview
+   */
+  omit?: Prisma.AIReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIReviewInclude<ExtArgs> | null
+  where?: Prisma.AIReviewWhereInput
+  orderBy?: Prisma.AIReviewOrderByWithRelationInput | Prisma.AIReviewOrderByWithRelationInput[]
+  cursor?: Prisma.AIReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIReviewScalarFieldEnum | Prisma.AIReviewScalarFieldEnum[]
 }
 
 /**

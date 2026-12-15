@@ -58,7 +58,7 @@ model Repository {
   user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   installation GitHubInstallation @relation(fields: [installationId], references: [installationId], onDelete: Cascade)
 
-  reviews       Review[]
+  reviews Review[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -74,30 +74,71 @@ enum ReviewStatus {
   FAILED
 }
 
+enum AIReviewStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
 model Review {
-  id           String       @id @default(uuid()) @db.Uuid
-  bullmqJobId  String?      @unique
+  id          String  @id @default(uuid()) @db.Uuid
+  bullmqJobId String? @unique
 
   userId       String
   repositoryId String
 
-  pullNumber   Int
-  status       ReviewStatus @default(QUEUED)
+  pullNumber Int
+  status     ReviewStatus @default(QUEUED)
 
   result       Json?
   failedReason String?
 
-  startedAt    DateTime?
-  completedAt  DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
 
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  aiReviews AIReview[]
 
-  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  repository   Repository   @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([repositoryId])
   @@index([status])
+  @@index([createdAt])
+}
+
+model AIReview {
+  id           String         @id @default(uuid()) @db.Uuid
+  reviewId     String         @db.Uuid
+  bullmqJobId  String?        @unique
+
+  status       AIReviewStatus @default(QUEUED)
+
+  provider     String         @default("google")
+  model        String
+  promptVersion String
+  inputHash    String
+
+  result       Json?
+
+  inputTokens  Int?
+  outputTokens Int?
+
+  failedReason String?
+  startedAt    DateTime?
+  completedAt  DateTime?
+
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([reviewId])
+  @@index([status])
+  @@index([reviewId, inputHash])
   @@index([createdAt])
 }

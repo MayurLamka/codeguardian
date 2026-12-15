@@ -54,7 +54,8 @@ export const ModelName = {
   User: 'User',
   GitHubInstallation: 'GitHubInstallation',
   Repository: 'Repository',
-  Review: 'Review'
+  Review: 'Review',
+  AIReview: 'AIReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -133,6 +134,28 @@ export const ReviewScalarFieldEnum = {
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const AIReviewScalarFieldEnum = {
+  id: 'id',
+  reviewId: 'reviewId',
+  bullmqJobId: 'bullmqJobId',
+  status: 'status',
+  provider: 'provider',
+  model: 'model',
+  promptVersion: 'promptVersion',
+  inputHash: 'inputHash',
+  result: 'result',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  failedReason: 'failedReason',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AIReviewScalarFieldEnum = (typeof AIReviewScalarFieldEnum)[keyof typeof AIReviewScalarFieldEnum]
 
 
 export const SortOrder = {

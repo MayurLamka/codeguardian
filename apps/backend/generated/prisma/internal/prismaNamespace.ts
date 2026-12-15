@@ -400,7 +400,8 @@ export const ModelName = {
   User: 'User',
   GitHubInstallation: 'GitHubInstallation',
   Repository: 'Repository',
-  Review: 'Review'
+  Review: 'Review',
+  AIReview: 'AIReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "gitHubInstallation" | "repository" | "review"
+    modelProps: "user" | "gitHubInstallation" | "repository" | "review" | "aIReview"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -716,6 +717,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AIReview: {
+      payload: Prisma.$AIReviewPayload<ExtArgs>
+      fields: Prisma.AIReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AIReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AIReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.AIReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AIReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>
+        }
+        findMany: {
+          args: Prisma.AIReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>[]
+        }
+        create: {
+          args: Prisma.AIReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>
+        }
+        createMany: {
+          args: Prisma.AIReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AIReviewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>[]
+        }
+        delete: {
+          args: Prisma.AIReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>
+        }
+        update: {
+          args: Prisma.AIReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.AIReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AIReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AIReviewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>[]
+        }
+        upsert: {
+          args: Prisma.AIReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AIReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.AIReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAIReview>
+        }
+        groupBy: {
+          args: Prisma.AIReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AIReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AIReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AIReviewCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -815,6 +890,28 @@ export const ReviewScalarFieldEnum = {
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const AIReviewScalarFieldEnum = {
+  id: 'id',
+  reviewId: 'reviewId',
+  bullmqJobId: 'bullmqJobId',
+  status: 'status',
+  provider: 'provider',
+  model: 'model',
+  promptVersion: 'promptVersion',
+  inputHash: 'inputHash',
+  result: 'result',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  failedReason: 'failedReason',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AIReviewScalarFieldEnum = (typeof AIReviewScalarFieldEnum)[keyof typeof AIReviewScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -952,6 +1049,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'AIReviewStatus'
+ */
+export type EnumAIReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AIReviewStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AIReviewStatus[]'
+ */
+export type ListEnumAIReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AIReviewStatus[]'>
     
 
 
@@ -1123,6 +1234,7 @@ export type GlobalOmitConfig = {
   gitHubInstallation?: Prisma.GitHubInstallationOmit
   repository?: Prisma.RepositoryOmit
   review?: Prisma.ReviewOmit
+  aIReview?: Prisma.AIReviewOmit
 }
 
 /* Types for Logging */

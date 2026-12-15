@@ -13,7 +13,7 @@ import { prisma } from "./config/prisma.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import githubRoutes from "./modules/github/github.routes.js";
 import { githubApp } from "./config/github.js";
-import repositoryRoutes from "./modules/repositories/repository.routes.js";
+import repositoryRoutes from "./modules/repository/repository.routes.js";
 import reviewRoutes from "./modules/reviews/review.routes.js";
 
 app.post(

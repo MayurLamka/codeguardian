@@ -37,3 +37,8 @@ export type Repository = Prisma.RepositoryModel
  * 
  */
 export type Review = Prisma.ReviewModel
+/**
+ * Model AIReview
+ * 
+ */
+export type AIReview = Prisma.AIReviewModel

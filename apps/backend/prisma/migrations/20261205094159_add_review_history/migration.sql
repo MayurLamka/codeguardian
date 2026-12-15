@@ -19,7 +19,6 @@ CREATE TABLE "Review" (
     CONSTRAINT "Review_pkey" PRIMARY KEY ("id")
 );
 
-
 -- CreateIndex
 CREATE UNIQUE INDEX "Review_bullmqJobId_key" ON "Review"("bullmqJobId");
 
